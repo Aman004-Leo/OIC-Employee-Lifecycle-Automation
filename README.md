@@ -51,7 +51,8 @@ This diagram is a conceptual representation of the configured design, not a runt
 - [Mock HCM integration design](integration-design/mock-hcm/README.md)
 - [Mock ERP integration design](integration-design/mock-erp/README.md)
 - [Adapter configuration](adapter-configuration/README.md)
-- Source-to-target mappings, detailed fault handling, API examples and testing documentation: pending review
+- [Source-to-target mapping](source-to-target-mapping/README.md)
+- Detailed fault handling, API examples and testing documentation: pending review
 
 ## Implementation status and limitations
 
