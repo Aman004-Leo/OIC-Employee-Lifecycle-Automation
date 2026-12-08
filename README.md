@@ -4,7 +4,15 @@ A portfolio project demonstrating REST-based employee lifecycle orchestration us
 
 ## Overview
 
-The master integration routes employee lifecycle events (new hire, transfer, promotion and termination), retrieves employee information from a mock HCM service, validates the data and maps it to a mock ERP service. An optional intelligent document processing prototype uses OCI Document Understanding to extract employee identifiers and lifecycle events.
+`EmployeeLifecycle_Master` routes employee lifecycle events (new hire, transfer, promotion and termination), retrieves employee information from a mock HCM service, validates the data and maps it to a mock ERP service. An optional intelligent document processing prototype uses OCI Document Understanding to extract employee identifiers and lifecycle events.
+
+## Why OCI Document Understanding is used
+
+The `Ai_ExtractEmployeeDocument` action enables document-assisted employee lifecycle processing. HR requests may arrive with supporting PDF documents containing an employee ID and a lifecycle event. OCI Document Understanding provides text extraction (OCR), allowing the integration to read document content without requiring HR staff to manually transcribe those fields.
+
+The integration maps the supplied Base64 document to the OCI action, iterates through the returned pages and lines, extracts the employee ID and event type, and compares them with the request values where provided. Matching data can proceed to HCM validation and ERP orchestration; missing or mismatched data is intended to be routed for review rather than processed automatically. An AI service fault is handled and logged separately. Requests without a document can follow the standard REST path.
+
+This design aims to reduce manual entry and improve data consistency. Text extraction and field matching do not authenticate a document or authorize an employment change. Live AI execution remains unverified due to an OCI service access restriction.
 
 ## Technology
 
