@@ -1,0 +1,6 @@
+{
+  "status": "SUCCESS",
+  "employeeId": "EMP1001",
+  "eventType": "NEW_HIRE",
+  "message": "Employee created successfully in ERP"
+}
