@@ -20,7 +20,7 @@ This design aims to reduce manual entry and improve data consistency. Text extra
 - REST adapters and JSON payloads
 - Data mapping, Switch, Assign, For Each and Scope actions
 - OCI Document Understanding (prototype)
-- Scope-level fault handling and logging
+- Scope-level and global fault handling, logging and notification
 
 ## Architecture
 
@@ -52,7 +52,8 @@ This diagram is a conceptual representation of the configured design, not a runt
 - [Mock ERP integration design](integration-design/mock-erp/README.md)
 - [Adapter configuration](adapter-configuration/README.md)
 - [Source-to-target mapping](source-to-target-mapping/README.md)
-- Detailed fault handling, API examples and testing documentation: pending review
+- [Fault handling and exception management](fault-handling/README.md)
+- API examples and testing documentation: pending review
 
 ## Implementation status and limitations
 
