@@ -13,6 +13,7 @@ Integration: `EmployeeLifecycle_Master` (1.0.0). The integration orchestrates em
 | Employee validation | `Employee_Not_Found`, `Email_Missing`, `Department_Missing` and Otherwise routes |
 | ERP processing | `Assign_ERPDepartment`, NEW_HIRE, TRANSFER and PROMOTION routes with mapping, invocation and response-status switches. Termination is partially visible in the supplied design images and supported by original-version test evidence. |
 | Technical fault | Shared HCM/ERP scope default handler: error assignment, logger and rethrow fault |
+| Global fault | GlobalError assignment, Log_GlobalError, Notification1 and rethrow fault |
 
 ## Why OCI Document Understanding is used
 
@@ -24,4 +25,4 @@ This design aims to reduce manual entry and improve data consistency. Text extra
 
 ## Review notes
 
-Exact switch expressions, mapping values, final termination design and global fault handler details require further evidence. The AI path is a prototype; successful live extraction and downstream processing have not been verified. Raw screenshots are withheld pending authorization and removal of environment identifiers. Mock service designs will be documented separately after review.
+Exact switch expressions, mapping values, final termination design and exact fault-handler expressions require further evidence. See [fault handling](../../fault-handling/README.md) for the observed handler sequences. The AI path is a prototype; successful live extraction and downstream processing have not been verified. Raw screenshots are withheld pending authorization and removal of environment identifiers. See the [mock HCM](../mock-hcm/README.md) and [mock ERP](../mock-erp/README.md) designs.
