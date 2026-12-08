@@ -1,0 +1,11 @@
+{
+  "employeeId": "EMP1001",
+  "employeeName": "Sample Employee",
+  "email": "employee@example.com",
+  "department": "IT",
+  "job": "Software Developer",
+  "managerId": "MGR100",
+  "location": "Bangalore",
+  "employmentStatus": "ACTIVE",
+  "eventType": "NEW_HIRE"
+}
