@@ -32,4 +32,4 @@ The trigger, variable assignment, five routes and common response mapper are vis
 | TERMINATION | Deactivate employee |
 | Otherwise | Return an unsupported-event response |
 
-The earlier response design includes status, employeeId, erpEmployeeId and message; exact mapper values are pending review. This mock uses Assign and Map actions to simulate results and does not demonstrate persistence in a production ERP.
+The earlier response design includes status, employeeId, erpEmployeeId and message; see the [illustrative response](../../api-payloads/mock-erp-response.example.json). Exact mapper values remain unverified. This mock uses Assign and Map actions to simulate results and does not demonstrate persistence in a production ERP.
