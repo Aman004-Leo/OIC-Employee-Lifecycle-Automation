@@ -1,6 +1,6 @@
 # Master integration design
 
-Integration: `EmployeeLifecycle_Master_2` (1.0.0). The supplied design screenshots show a configured orchestration, not a verified runtime trace.
+Integration: `EmployeeLifecycle_Master` (1.0.0). The integration orchestrates employee lifecycle events and optional document-assisted processing.
 
 | Stage | Observed design |
 | --- | --- |
@@ -13,6 +13,14 @@ Integration: `EmployeeLifecycle_Master_2` (1.0.0). The supplied design screensho
 | Employee validation | `Employee_Not_Found`, `Email_Missing`, `Department_Missing` and Otherwise routes |
 | ERP processing | `Assign_ERPDepartment`, NEW_HIRE, TRANSFER and PROMOTION routes with mapping, invocation and response-status switches. Termination is partially visible in the supplied design images and supported by original-version test evidence. |
 | Technical fault | Shared HCM/ERP scope default handler: error assignment, logger and rethrow fault |
+
+## Why OCI Document Understanding is used
+
+The `Ai_ExtractEmployeeDocument` action enables document-assisted employee lifecycle processing. HR requests may arrive with supporting PDF documents containing an employee ID and a lifecycle event. OCI Document Understanding provides text extraction (OCR), allowing the integration to read document content without requiring HR staff to manually transcribe those fields.
+
+The integration maps the supplied Base64 document to the OCI action, iterates through the returned pages and lines, extracts the employee ID and event type, and compares them with the request values where provided. Matching data can proceed to HCM validation and ERP orchestration; missing or mismatched data is intended to be routed for review rather than processed automatically. An AI service fault is handled and logged separately. Requests without a document can follow the standard REST path.
+
+This design aims to reduce manual entry and improve data consistency. Text extraction and field matching do not authenticate a document or authorize an employment change. Live AI execution remains unverified due to an OCI service access restriction.
 
 ## Review notes
 
