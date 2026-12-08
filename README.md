@@ -53,7 +53,8 @@ This diagram is a conceptual representation of the configured design, not a runt
 - [Adapter configuration](adapter-configuration/README.md)
 - [Source-to-target mapping](source-to-target-mapping/README.md)
 - [Fault handling and exception management](fault-handling/README.md)
-- API examples and testing documentation: pending review
+- [API payload examples](api-payloads/README.md)
+- Testing documentation: pending review
 
 ## Implementation status and limitations
 
