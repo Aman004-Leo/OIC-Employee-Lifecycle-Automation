@@ -25,4 +25,62 @@ This design aims to reduce manual entry and improve data consistency. Text extra
 
 ## Review notes
 
-Exact switch expressions, mapping values, final termination design and exact fault-handler expressions require further evidence. See [fault handling](../../fault-handling/README.md) for the observed handler sequences. The AI path is a prototype; successful live extraction and downstream processing have not been verified. Raw screenshots are withheld pending authorization and removal of environment identifiers. See the [mock HCM](../mock-hcm/README.md) and [mock ERP](../mock-erp/README.md) designs.
+Exact switch expressions, mapping values, final termination design and exact fault-handler expressions require further evidence. See [fault handling](../../fault-handling/README.md) for the observed handler sequences. The AI path is a prototype; successful live extraction and downstream processing have not been verified. Selected user-provided design screenshots are included below; the visible environment/account header in the first image was redacted. Other original screenshots are not included in this section. See the [mock HCM](../mock-hcm/README.md) and [mock ERP](../mock-erp/README.md) designs.
+
+## Original OIC designer screenshots
+
+These nine screenshots are supplied design views, not execution traces. The OIC title `EmployeeLifecycle_Master_2` appears in some original views; `EmployeeLifecycle_Master` is the portfolio naming convention. AI live execution remains unverified. Images retain their original workflow content; the first image has a redacted environment/account header.
+
+### 1. Trigger and initialization
+
+REST trigger, initial Assign action and beginning of the document-check route.
+
+![Trigger and initialization](screenshots/01_master_trigger_and_initialization.webp)
+
+### 2. AI document processing scope
+
+Request mapper, OCI Document Understanding action, page/line loops and local AI fault handler.
+
+![AI document processing scope](screenshots/02_ai_document_processing_scope.webp)
+
+### 3. Document field extraction
+
+Nested loops and routes for employee ID, event type and skipped lines.
+
+![Document field extraction](screenshots/03_document_field_extraction_loops.webp)
+
+### 4. Document matching and logging
+
+Matched and mismatched document assignments, followed by the extraction logger.
+
+![Document matching and logging](screenshots/04_document_matching_and_logging.webp)
+
+### 5. Document validation scope
+
+Document-status Switch route and the business processing scope.
+
+![Document validation scope](screenshots/05_document_validation_scope.webp)
+
+### 6. HCM invocation and department assignment
+
+Mock HCM request mapper and invoke, plus ERP department assignment.
+
+![HCM invocation and department assignment](screenshots/06_hcm_invoke_and_department_assignment.webp)
+
+### 7. Employee validation and new-hire path
+
+Employee-not-found, missing-email and missing-department routes, plus the new-hire branch.
+
+![Employee validation and new-hire path](screenshots/07_employee_validation_and_new_hire.webp)
+
+### 8. Lifecycle routing
+
+New-hire, transfer and partially visible promotion branches with ERP status switches.
+
+![Lifecycle routing](screenshots/08_lifecycle_event_routing.webp)
+
+### 9. HCM/ERP scope fault handling
+
+Shared default handler assigns error context, logs and rethrows; part of the termination path is visible.
+
+![HCM/ERP scope fault handling](screenshots/09_hcm_erp_scope_fault_handler.webp)
