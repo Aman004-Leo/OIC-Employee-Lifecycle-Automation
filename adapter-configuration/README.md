@@ -23,7 +23,7 @@ The HCM and new-hire ERP methods and relative URIs, and the AI endpoint name and
 
 - Endpoint name: `Mock_HCM_REST`.
 - Description: Retrieve employee details.
-- GET `/employee/{employeeId}`; map the resolved employee ID to the URI template parameter.
+- GET `/employee/{employeeId}`; the observed mapper connects the incoming request employee ID directly to the URI template parameter; using the resolved employee ID is a proposed correction for document-only processing.
 - No JSON request body is needed. The designed response contains employee identity, email, department, job, manager ID, location and employment status.
 - The mock service base URL is environment-specific and should be configured separately from the relative URI.
 
@@ -50,4 +50,4 @@ Connection base URLs, actual security policies, access types, credentials, OCI r
 
 ## Configuration evidence
 
-Only technical descriptions are committed. Screenshots with environment identifiers are withheld pending authorization and sanitization. Payload examples and exact mapping rules will be documented separately.
+Only technical descriptions are committed. Screenshots with environment identifiers are withheld pending authorization and sanitization. See [payload examples](../api-payloads/README.md) and [mapping rules](../source-to-target-mapping/README.md).
