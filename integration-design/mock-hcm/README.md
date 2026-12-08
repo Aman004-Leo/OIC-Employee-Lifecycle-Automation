@@ -21,6 +21,6 @@ The four routes and their Assign and Map actions are visible in the design. The 
 
 ## Data contract
 
-The earlier design uses synthetic employee fixtures for EMP1001, EMP1002 and EMP1003 and a not-found fallback for other IDs. The intended response fields are employeeId, employeeName, email, department, job, managerId, location and employmentStatus. The exact assignment values and fallback schema will be documented with the API examples and mapping review.
+The earlier design uses synthetic employee fixtures for EMP1001, EMP1002 and EMP1003 and a not-found fallback for other IDs. The intended response fields are employeeId, employeeName, email, department, job, managerId, location and employmentStatus. See the [synthetic response example](../../api-payloads/mock-hcm-response.example.json). Exact fixture assignments and the fallback schema remain unverified.
 
 This mock returns predefined employee details; it is not connected to an authoritative HCM database.
