@@ -54,10 +54,10 @@ This diagram is a conceptual representation of the configured design, not a runt
 - [Source-to-target mapping](source-to-target-mapping/README.md)
 - [Fault handling and exception management](fault-handling/README.md)
 - [API payload examples](api-payloads/README.md)
-- Testing documentation: pending review
+- [Testing and verification](testing/README.md)
 
 ## Implementation status and limitations
 
-The original master integration has user-provided execution evidence for new hire, promotion, termination and unsupported event handling. The AI-enhanced version is configured; successful live AI execution has not been established. Mock services do not demonstrate persistence in production HCM or ERP systems. Generated test illustrations are not runtime evidence.
+The original master integration has user-provided execution evidence for new hire, promotion, termination and unsupported event handling (four passed response-level scenarios). The test matrix tracks ten scenarios, including two AI simulations, three cases without run evidence and one reported AI access blocker. The AI-enhanced version is configured; successful live AI execution has not been established. Mock services do not demonstrate persistence in production HCM or ERP systems. Generated test illustrations are not runtime evidence.
 
 No integration archives, credentials, internal service URLs or employer-owned screenshots are included in this initial commit. Only authorized and sanitized material should be added.
